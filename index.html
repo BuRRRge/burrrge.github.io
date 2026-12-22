@@ -1,65 +1,684 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <title>BuRRRge (Burj) | Rapper from Bay St. Louis, Mississippi</title>
-<meta name="description" content="BuRRRge (pronounced Burj, rhymes with urge; often searched as Burge, Burrge or Burrage) is an independent Southern rapper from Bay St. Louis, Mississippi, the 228. Songwriter and lyricist behind "Shieldsborough Drive."">
+<meta name="description" content="BuRRRge (pronounced Burj, rhymes with urge; often searched as Burge, Burrge or Burrage) is an independent, pen-first Southern rapper from Bay St. Louis, Mississippi, the 228. Rap from the muddy, bloody deep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://burrrge.com/">
 <meta property="og:title" content="BuRRRge"><meta property="og:type" content="profile"><meta property="og:url" content="https://burrrge.com/">
-<style>html,body{margin:0;background:#000}</style></head><body>
+<meta property="og:description" content="Rap from the muddy, bloody deep - sink or swim. BuRRRge (pronounced Burj) is a Southern rapper from Bay St. Louis, Mississippi, the 228.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "BuRRRge", "alternateName": ["Burj", "Burge", "Burrge", "Burrage"], "genre": ["Southern rap", "Hip hop"], "foundingLocation": {"@type": "Place", "name": "Bay St. Louis, Mississippi"}, "url": "https://burrrge.com/", "sameAs": ["https://open.spotify.com/artist/1yAaLRTgCuSZftq0LYlBEw", "https://music.apple.com/us/artist/burrrge/1493314687", "https://www.youtube.com/@burrrge", "https://www.instagram.com/burrrge_/", "https://www.instagram.com/burrrge_theabyss/", "https://www.tiktok.com/@burrrge", "https://beacons.ai/burrrge"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  .bg-home{background:#000;color:#fff;text-align:center;padding:72px 20px 56px;font-family:Helvetica,Arial,sans-serif}
-  .bg-home h1{font-size:clamp(44px,9vw,96px);letter-spacing:.06em;margin:0 0 10px;color:#fff}
-  .bg-home .say{font-size:15px;color:#bdbdbd;margin:0 0 6px}
-  .bg-home .tag{font-size:14px;color:#8a8a8a;margin:0 0 36px;letter-spacing:.12em;text-transform:uppercase}
-  .bg-home .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px;margin:0 auto 18px}
-  .bg-home .links a{border:1px solid #fff;color:#fff;text-decoration:none;padding:12px 18px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-  .bg-home .links a:hover{background:#fff;color:#000}
-  .bg-home .bio{max-width:560px;margin:30px auto 0;font-size:14px;line-height:1.6;color:#9a9a9a}
+:root{color-scheme:dark;--bg:#000;--ink:#8a8f8c;--dim:#5c615e;--faint:#3a3e3c;--line:#161817;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:#000}
+body{margin:0;min-height:100vh;background:#000;color:var(--ink);font:15px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:#a7aca9}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.fin{display:block;height:auto;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* gate */
+#gate{position:fixed;inset:0;display:grid;place-items:center;text-align:center;transition:opacity .8s ease;z-index:2;background:#101211 var(--grain)}
+#gate.gone{opacity:0;pointer-events:none}
+#gate .fin{width:min(76vw,420px)}
+#go{margin-top:44px;background:none;border:1px solid var(--dim);padding:12px 34px;min-height:44px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+#go:hover{border-color:var(--ink)}
+/* main */
+.surface{height:24px;background:url(wave.png) repeat-x left center/43px 24px}
+#gate .surface{position:absolute;left:0;right:0;bottom:clamp(24px,8vh,72px)}
+#gate::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(clamp(24px,8vh,72px) + 12px);background:#000;z-index:-1}
+#site{position:relative;z-index:0;opacity:0;transition:opacity 1s ease .2s}
+#site.in{opacity:1}
+#site>.sky{height:56px;background:#101211 var(--grain)}
+#site>.surface{margin-top:-12px;position:relative}
+main{max-width:560px;margin:0 auto;padding:clamp(48px,9vh,96px) 24px 56px;text-align:center}
+main>header .fin{width:min(70vw,300px)}
+.say{margin:22px 0 0;font-size:13px;color:var(--dim)}
+.bio{margin:14px 0 0;font-size:17px;color:var(--ink)}
+.abyss{display:inline-block;margin-top:6px;padding:6px 0;color:var(--dim)}
+.wave{margin-top:36px}
+.wave a b{display:block;font-weight:500;letter-spacing:.12em}
+.wave a span{display:block;margin-top:6px;font-size:13px;letter-spacing:.04em;color:var(--dim)}
+.wave a b+span{margin-top:8px}
+.wave a{display:inline-block;border:1px solid var(--dim);padding:14px 28px;min-height:44px}
+.wave a:hover{border-color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:36px 0 0;padding:0;list-style:none;font-size:14px}
+.links a{display:inline-block;padding:10px 0;color:var(--dim)}
+.links a:hover{color:var(--ink)}
+section{margin-top:64px;text-align:left}
+ol{list-style:none;margin:0;padding:0}
+.song{border-top:1px solid var(--line)}
+.song:last-child{border-bottom:1px solid var(--line)}
+.song button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:16px;width:100%;padding:14px 0;min-height:44px;cursor:pointer}
+.song button:focus-visible{outline:1px solid var(--ink)}
+.song button span:last-child{color:var(--dim)}
+.song pre{display:none;white-space:pre-wrap;font:inherit;margin:0 0 28px;color:var(--dim);line-height:1.75}
+.song.open pre{display:block}
+.song pre .p{display:block;margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:lowercase;color:var(--faint)}
+#q{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;font-size:16px;min-height:44px;outline:none}
+#q::placeholder{color:var(--faint)}
+#q:focus{border-bottom-color:var(--dim)}
+#hits{list-style:none;margin:12px 0 0;padding:0}
+#hits li{padding:8px 0;color:var(--dim)}
+#hits li small{display:block;font-size:12px;color:var(--faint)}
+#hits mark{background:none;color:var(--ink)}
+.about{margin-top:72px;font-size:13px;color:var(--dim);text-align:center}
+.about p{margin:0 0 6px}
+footer{margin-top:40px;font-size:12px;color:var(--faint);text-align:center}
+@media(prefers-reduced-motion:reduce){#gate,#site{transition:none}}
 </style>
-<section class="bg-home">
-  <h1>BuRRRge</h1>
-  <p class="say">Pronounced "Burj" (rhymes with urge) &middot; B-U-R-R-R-G-E, three R's</p>
-  <p class="tag">Rap from the muddy, bloody deep - sink or swim &#9661;</p>
-  <div class="links">
-    <a href="https://open.spotify.com/artist/1yAaLRTgCuSZftq0LYlBEw" target="_blank" rel="noopener">Spotify</a>
-    <a href="https://music.apple.com/us/artist/burrrge/1493314687" target="_blank" rel="noopener">Apple Music</a>
-    <a href="https://www.youtube.com/@burrrge" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.instagram.com/burrrge_/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.tiktok.com/@burrrge" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://account.burrrge.com/products/burrrge-shark-fin-hoodie" target="_blank" rel="noopener">Shop merch</a>
-    <a href="https://beacons.ai/burrrge" target="_blank" rel="noopener">All links</a>
-  </div>
-  <p class="bio">BuRRRge (say it "Burj") is a pen-first Southern rapper from Bay St. Louis, Mississippi, on the Gulf Coast. The 228. Stories you can hear on "Shieldsborough Drive." Cryptic Rhythm.<br><span style="font-size:12px;color:#666">Sometimes searched as Burge, Burrge or Burrage.</span></p>
+</head>
+<body>
+<div id="gate">
+<div>
+<img class="fin" src="fin.png" width="800" height="440" alt="BuRRRge">
+<button id="go">SUBMERGE</button>
+</div>
+<div class="surface" aria-hidden="true"></div>
+</div>
+
+<div id="site" hidden>
+<div class="sky" aria-hidden="true"></div>
+<div class="surface" aria-hidden="true"></div>
+<main>
+<header>
+<h1 class="sr">BuRRRge</h1>
+<img class="fin" src="fin.png" width="800" height="440" alt="BuRRRge">
+<p class="say">Pronounced “Burj” (rhymes with urge) · B-U-R-R-R-G-E, three R’s</p>
+<p class="bio">Rap from the muddy, bloody deep - sink or swim ▽</p>
+<a class="abyss" href="https://www.instagram.com/burrrge_theabyss/">@burrrge_theabyss</a>
+<div class="wave"><a href="/wave/"><b>〜 JOIN THE 228 WAVE 〜</b><span>tap in before the wave crashes</span><span>text me directly</span></a></div>
+<ul class="links">
+<li><a href="https://open.spotify.com/artist/1yAaLRTgCuSZftq0LYlBEw">Spotify</a></li>
+<li><a href="https://music.apple.com/us/artist/burrrge/1493314687">Apple Music</a></li>
+<li><a href="https://www.youtube.com/@burrrge">YouTube</a></li>
+<li><a href="https://www.instagram.com/burrrge_/">Instagram</a></li>
+<li><a href="https://www.tiktok.com/@burrrge">TikTok</a></li>
+<li><a href="https://account.burrrge.com/products/burrrge-shark-fin-hoodie">Shop merch</a></li>
+<li><a href="https://beacons.ai/burrrge">All links</a></li>
+</ul>
+</header>
+<section aria-label="Songs"><ol id="songs"></ol></section>
+<section aria-label="Search the bars">
+<input id="q" type="search" placeholder="search the bars" aria-label="Search the bars" autocomplete="off">
+<ul id="hits"></ul>
 </section>
-<script type="application/ld+json">
+<div class="about">
+<p>BuRRRge (say it “Burj”) is a pen-first Southern rapper from Bay St. Louis, Mississippi, on the Gulf Coast. The 228. Stories you can hear on “Shieldsborough Drive.” Cryptic Rhythm.</p>
+<p>Sometimes searched as Burge, Burrge or Burrage.</p>
+</div>
+<footer>© Cryptic Rhythm LLC</footer>
+</main>
+</div>
+
+<script type="text/plain" id="lyr-redeye">INTRO:
+Ah ah na fuck that I'm goin' straight in
+
+VERSE:
+Uh, dead guy, I'll put this punk in a bag
+I got dat long wind when it come to the smoke if you ain't gone puff it then pass
+Fuck it up fast ya fuck it up fast, Im always rushing to smash
+All of you rap clowns witcha guns in videos all of you fuckas are trash
+Im going bad wit it aint no side steppin boy im head up n huntin to crash
+I'm bout to pazz on dey lil hot records til I'm holding a hunnid in cash
+Up it n blast ya up it n blast
+Show out n fuck up ya plans
+Soon as the first mufucka say something it go da da da da da da blam
+Fuck all dat ra ra that you talm bout ya I'm bout to violate em
+Come on n find out you can die now give a fuck if you cry later
+I'll leave em lying down 55 south ya I roll like a wild gator
+I'm claming the Coast God ya Coast God who the fuck i gone try n take it
+I be like ya ya get ya track murdered ha I got the fire lit
+Boy dis is black clothes at ya last service n the sound of a violin
+Boy dis ya main bitch and ya side bitch tryna see what my size is
+I be like shit baby I'ma 9-10 let me fill up dem wide hips
+You got then red eyes but I realized let me show you what I see
+You just a low budget lil knock off young wanna be YB
+You claiming you hard I kno you soft though n you pussy like siamese
+Talking bout ya ya anybody can it well shit ya I agree
+Mufucka I am nasty wit it im bout to blast you bitches
+I hit the gas you aint half as litty
+Ya talk smack ill be glad you did it
+Ill cock back n Ill slap you silly
+Aint satisfied til you actually quitting
+You mufuckas betta back up wit it
+I'm bout to bag ya bitches
+The way I ball you gone have to pivot
+I'm from the bricks where its flashy business
+To get a fat percentage
+They bout da grrrt grrrt action wit it u mufucka
+
+OUTRO:
+That's fucking light work
+Easy</script>
+<script type="text/plain" id="lyr-makenosense">HOOK:
+I feel like i'm DeBo back in nineteen ninety 5
+Ima hop on yo hit record take yo shit n make it mine
+If you feel some type of way I recommend you not reply
+I will end yo whole career ya it's gone be a homicide ya ya
+I'll take yo shit ya ya DeBo yo shit, ya ya
+You saying that you the 38 baby but I ain't convinced
+You saying nobody want the fucking smoke well im taking hits
+Brang me the stick, I'm bout to drop you off in the swamp wit gators n dip
+
+PRE VERSE 1:
+Who want a problem I'm ready to pop em
+Im bout to go pac when I hit up the popular
+
+VERSE 1:
+Run in yo pockets n take all yo property bitch
+Hop on yo hottest song at the height of yo career n body yo shit
+I'm taking everything I'm bout to fuck up every single dollar you get
+By the time that I'm done wit him he gunna wonder where the fuck his audience went
+I'm like ta da you bitch, I got that shit, hang up dat mic n go buy you a brick or some product to flip
+Ya I promise you this, the thought of you quitting is all that is making any kind of sense
+That's off the rip, you fucking wit birdman now you bout to give poppy a kiss?
+This go for anybody if you look at me wrong it's on you bout to get dissed
+
+PRE DOUBLE TIME:
+It's hard to resist, hop out yo whip
+Run me that cartier around ya wrist
+
+DOUBLE TIME:
+Always been a product of the G shit
+It's in the title I ain't gotta sneak diss
+I got it out the mud I was brought up round thugs
+So be careful bout the tone that cha speak with
+I'm here to expose all the weaklings
+Fuck it throw em all off the deep end
+It's war time let this be the foresight
+Ya I'm making sure the whole northside sees it
+Kill them young boys ya I'm the reason for panic, It's death calling yo name n I been fiending for static
+That choppa go ratatata it sound like it's speaking spanish, You step to me n it's bout to be RIP where you standing
+I run it like barry sanders u fuckas dont meet the standard, This joyner beating the panda i gotta peel his banana
+The flow is out of this world i'm really gone leave the planet, You local fuckas are tryna compete with louisiana
+ill leave an mc dismantled, lil buddy gone meet the blamma, who wanna come see the savage, they know that i'm wreaking havoc
+
+PRE VERSE 2:
+Like dat, I came from nuthin boy
+I was working jobs I hated
+Stealing bottles for my baby
+N now I'm that gumbo pot wit all the flavor
+I ain't no gamer bitch you try to play
+N I swear I'll go grand theft auto san andreas
+That's my entertainment when I cock n bang it
+You'd thank that they's tryna do the macarena, ya ya
+
+DOUBLE TIME:
+I want every rapper thats alive buried
+Crucify em while the crowd cheering
+I won't stop until they die dammit im the reason everybody God fearing
+Ya my haters say my style is barbaric
+The cannon wit me like mariah carey
+Ill rip these motherfuckas heads off n then beat em wit it like i'm myles garrett
+All ya shit is wack its superficial n safe
+Only thing you talk about is shooting em in the face
+You one dimensional bitch I'm bout to put you away
+From rappers in Baton Rouge to all of the human race
+Enough wit the stupid games, I'm bout to suit up n bang
+I'm itching to break his neck go get him another brace
+I bet the bazooka blaze, no way to recuperate
+Go straight to Pontchartrain im dumping u in a lake
+I'm watching as you decay, the start of ya doom awaits, ya mamas truly ashamed, you softer than pootie tang, lil bitch
+Ugh, kill em all, I ain't stopping til they finished off
+I'll be waiting at the pearly gates wit a 38 when you get to God
+Blow ya body into little parts, drop his slime off at central park
+My closet filled wit so many bones I'll make the Mississippi River clog
+I be rollin wit my ride or die I got satan chilling in a rental car
+You weak bitch I'll make this whole fucking beat skip when I hit his heart
+Send ya mother into menopause, make this motherfucka shit his drawers
+Im 50 cent fore' he signed this is how to rob let me keep it simple for him</script>
+<script type="text/plain" id="lyr-wayout">INTRO:
+Im the mufuckin way out
+Turn ya bedroom to a playhouse
+Girl you know im coming wit the chaos
+Gotta take it slow I aint tryna make you say ow
+Have you charged up junior seau
+Girl let me come through n put this dick up on you
+Turn this to a video shoot
+Talmmm her man mad cause the shit is so loose
+N she swallow like the shit a cold brew
+
+VERSE:
+I can, freestyle n it's toppin all they best shit
+Think you up next put ya bets in
+Im in the building you aint even on the guest list
+Tryna make a move boy it better be a exit
+Got they main bitches watchin me n goin fo dey shot
+They obsessing over fame but im focused on da gwap
+A hunnid k in rap n I'm invest until I pop
+Til my baby super straight n I aint worried bout a job
+Tryna, stay afloat until Im jamming on a yacht
+Riding through my city in dat phantom wit the top
+Mississippi's jigga bout to buy the fuckin block
+Til Im swiping without looking at the price of what I got
+
+HOOK:
+Motherfuckas round here
+Ya'll got nothing on me
+Say it loud n clear
+Ya'll got nothing on me
+Say you want a problem wit me what it's gone be
+Ya what it's gone be
+
+VERSE 2:
+Lay em down then go n dig a hole
+Im bout to write up dey eulogies im in sicko mode
+I got a team full of shooters we running pick and roll
+You take a shot or two at me I'm sending 50 mo
+Like blucka blucka bitch I'm dumpin til dat triggers broke
+I'll let it sing like I'm J Lo n I won't miss a note
+I'll kick his ass to the beat of the drum n rhythm flow
+Then crack his skull wit a stratocaster n fender rhodes
+These other rappers tryna see me they ain't getting close
+U didn't know I'm the reason why all they shit is dull
+U thinking ima hesitate to let this glizzy go
+Aint no killa but shiiit you don't wanna tempt me though
+I'm fucking super freaky bitches out the centerfolds
+My women down to shoot a flick n hit the stripper pole
+I grab her throat n put dat pussy in a figure four
+Ya dat shit'll never feel the same once I send her home
+It's fucking burrrge in this bitch n my shit is frigid cold
+I got the summer times hot and the winters froze
+I'm like the spirit of Pop Smoke n a wicked soul
+The fucking God of the Gulf Coast n my cities GOAT
+Ain't no denying it bitch so don't say you didn't know
+I got the style n the whole nine they itchin' fo'
+Lil mama shinin' I wear it out like this dick is gold
+The platinum plaque in the sack I deserve a emmy vote
+
+HOOK:
+Girl let me come through n put this dick up on you
+Turn this to a video shoot
+Talmmm her man mad cause the shit is so loose
+N she swallow like the shit a cold brew
+Motherfuckas round here
+Ya'll got nothing on me
+Say it loud n clear
+Ya'll got nothing on me
+Say you want a problem wit me what it's gone be
+Ya what it's gone be</script>
+<script type="text/plain" id="lyr-shieldsborough">INTRO (Lamar Henry & BuRRRge):
+ya fucking dig ya heard me
+ain't nothin' gone change about it
+Gotta keep dis shit raw, give a fuck less if ya'll feel this
+Uh, tell it all no tale involved this some real shit
+
+VERSE:
+Let's take it back to them days I was on sheildsborough as a troubled child
+Back when the lil voice in my head talked daily wit the stomach growls
+Back when I'd work a job like the whole summer tryna help mama make it
+Back when I'd swing first on em like fuck starting wit a conversation
+Fred G had to tell me chill for I did a bid out in parchman, uh
+People telling me to calm down others looking at me like I lost it, uh
+My girl telling me to get some sleep ya she can see that im exhausted, uh
+The problem is when I try to sleep I just wake up swinging at the darkness, uh
+I told vic the other day we done came a long way from dat same block
+All we had was a studio n them ball games at dat bay park
+Dino had us form VOC wit a pact they gone see dat name pop
+On a shitty mic n a laptop wit a cracked version of da cakewalk
+What you know about rock bottom where you realize that the struggles a gift
+What you know about appreciating having nothing coming from them government bricks
+What you know about watching mama slang dimes feeling like you stuck in this shit
+But still fighting in this vicious cycle where ya chance of losing is 100 percent
+All dem boys know is flip flip flip double triple shit n water whip
+Im from a place where the streets look like some shit you see up in a horror flick
+Aint no telling what we'll do when the rents due n cant afford the bill
+Eviction notice got ya hand on the fucking 9 now like a quarter til
+Opposition been plotting ya, yo downfall they been waiting for it
+I don't need a special punchline or a metaphor to explain it for em
+Hit you harder than a wrecking ball they gone roll up on you wit they weapons drawn
+N put 22 slugs in ya chest fore they think to give the shit a second thought
+Get it popping like some kettle corn in this motherfucka they gone wet up the place
+Back and forth tryna settle scores is a way of life the benevolence ain't
+Always looking for revenge ya got ya wicked mind in a treacherous state
+Enemies like ya best friend all dat picking sides get you dead in the grave
+Jealousy shit is real here they'll walk ya down for some jordan 4's
+Or drive by at the stop sign n put 5 rocks in ya daughters door
+Motherfuckas sending cheapshots they'll catch you slippin at the dollar store
+Or lay you down in the front yard of ya mama's house while you on the porch
+N thats the shits thats on a positive note, people feeling like they set up to fail
+That includes the suicidal approach, plenty wishing they was dead or in jail
+Drugs taking over mama brain ya thats the type of shit that fuck up up ya head
+Not knowing if today'll be the day you get the call dat ya brother is dead
+This the land where the felons roam, n crooked DHS wrecking homes
+Lifestyles of the dead beats n the parents hooked on them methadones
+Try to get a lil job but they ain't hiring so its back to selling zones
+Like fuck, boy it's broke future or you rot n turn into a cell of bones
+Somebody died just last night where I'm from ya its been a hella week
+Look it up October 21st Bay St Louis Keller Street
+All facts boy I speak that ya its back-a-town better ask about me
+That alone n where I came from just thinking bout it bring the savage out me
+R.I.P. to Lamar dats my fucking dawg nothing more to say about it
+The last thing that he said to me was ya heard nothing gunna change bout it
+Gotta keep this shit raw couldnt give a fuck less if yall feel this
+Swear to God I'ma tell it all no tale involved this some real shit, real shit</script>
+<script type="text/plain" id="lyr-bop">HOOK:
+Ya, they all know what's up when I hop in this
+Thank you got you a BOP
+All that shit there gone stop
+When I load up and knock off yo top with this
+Ya they already know what they option is
+I go straight for dem rappers who popular
+I don't play in establishing dominance
+All dese babies they know who the papa is
+Boy it's BuRRRge in this bitch I demolish it
+Keep my shit mo cutthroat than a nazi is
+Kamikazes n throwing up swastikas
+All my flows like a holocaust offering
+Ya you best watch yo tone when you talk to me
+Boy im hands on I dont do no arguing
+I'm gone pull up so quick where yo concert is
+Run on stage n rip out yo esophagus, mufucka
+
+VERSE 1:
+Fuck it I'm bout to hit em wit da clothes line
+Make whoever fly take a nosedive
+Everything I drop now it goes down
+Got dem haters looking like they dog or the pope died
+N I don't need nobody for a co-sign
+I feel like I'm picasso wit the strokes now
+The coldest muthafucka on the coastline
+Every record sounding like a melody from motown, boy
+
+DOUBLE TIME:
+Aye, I'm out rapping em all
+This black magic evolved a pack full of rabid dogs
+The method is rather harsh I'm asking to catch a charge
+I'm not even from this world I'm an actual avatar
+Residing on planet mars I know they mad that I'm on
+Well cool it you lil bitch I'm hot as atlanta broads
+The type to laugh when u fall, im strapped to a padded wall
+While grasping the pen and pad bout to blast like a cannonball
+
+VERSE 2:
+If you want it all you gotta do is ask for it
+Got some patnas that be moving like the task force
+All my shit is foul bitch ima knock em down quick
+Like im curry when he shooting it from halfcourt
+This a slam dunk shattering the backboard
+Women tryna shackle me like im a bad boy
+I need a snow bunny bitch and a black swan
+Wit a ass fat enough to sit a fucking glass on
+The thought of sucking this 'll make ya head burst
+I do for the nookie like i'm fred durst
+We fucking all day got her tryna walk straight
+Now she lying to her man bout her legs hurt
+You local rappers better keep ya day job
+Commercial fuckas need to blow they brains out
+You couldn't get a hit if they was A Rod
+Type of shit im wit you couldn't kick it wit dem J's on
+
+DOUBLE TIME:
+Give me the gat n I'll make it happen, I'm taking action
+Bitch I'm branging it back to days when ya rap was the main attraction
+N I been gaining traction pacing it fast I could race em backwards
+Making em mad n breaking em bad they get slapped til they face is fractured
+Fuck all the fame n fashion yo favorite rapper could play an actress
+Lyrical chain reaction I'm bout to snap the game is fragments
+Ain't got to practice I just aim it n blast I'ma trained assassin
+Im bout to bang the ratchet blat! n attack all da famous rappers
+
+VERSE 3:
+Im getting ready for blast off bitches
+Im the reason the block is hot got the asphalt splitting
+Im coming to get it I got a hacksaw wit me
+I wont stop til my shit is bigger than kash doll titties
+Relax, I'm recording all my calls wit apps
+To all the labels tryna talk im too smart for traps
+If they aint offering a bag no response for that
+Cause underground making more than them stars they back
+
+HOOK:
+Ya, im r rated the supplying the raw data
+Im john kramer from saw wit a bomb reincarnated
+Like shady I've gone crazy Gadaffi of caucasians
+The dark angel of spawn n the flaw that ya God's hating
+Habitual law breaker ill neva make bond baby
+Ill catch em in broad day ya they gone see the stars twankle
+I'm hot as rihanna naked erupt like a volcano
+You want a problem I'm waiting the shits never all bueno</script>
+<script type="text/plain" id="lyr-middlechild">VERSE 1:
+Im bout to make them motherfuckas duck down bitch you can chalk up the loss
+Im bout to body any artist who topping the charts
+From travis scott to anything with tekashi involved
+To thotiana if they popping I'm knocking em off
+Bitch you better duck down quick when dat choppa discharge
+Im taking every single shot I'm lebron with the ball
+I'll cook em all caramelize em in barbecue sauce
+Put that motherfucka on the grill til his carcass is charred, woo
+I'ma catch him on his block while he walking his dog
+Or run up on him at his church while he talking to God
+I'll beat him like a stepchild im his father in law
+Ima make his mama cry n have to give ochsner a call
+Ya I got some shit to change ya mind if you thought you was hard
+Ima soften ya heart prove that its all a facade
+I'll kill him live on IG let his followers watch
+Turn his stupid face a target n slaughter his song
+Better get ready to duck down motherfucka you ain't shit
+I got a problem wit these rappers on this new age shit
+I'm from the bottom but style is top of the food chain bitch
+While you chasing a hit my goal is making blueface quit
+I'm on that lupe shit, that ll cool j shit
+Been saying fuck em since my mama had a due date bitch
+Straight out the boot, I'm running a bobby booshay blitz
+Send the industry up in flames like it's doomsday bitch
+Fuck how they feel I laugh at this era
+They obsessing about they wheels n flashy apparel
+While they chasing a dollar bill or platinum n bezels
+Ima be calibrating my steel n dapping the devil
+Ya I hope that you eat a pill n pass on a stretcher
+Or that you fall asleep at the wheel n crash a Carrera
+Bitch I ain't tryna keep it concealed when I'm packing the metal
+I got one hell of a need to kill I'm attacking whoever, go
+All of my shit is flawless victory fuck it they can't do shit to me
+Physically, lyrically, hypothetically realistically
+Bitch I'm pun with the symphony, I got plenty artillery
+Send a shot at your Bentley I'm taking em out like kennedy
+I'm the number 1 enemy, pac on a fifth of hennessy
+Yelling out hit em up na industry won't get rid of me
+Clear out the whole vicinity kill the vibe n the energy
+Aint nobody this ill I'ma put em out of they misery
+
+HOOK:
+I just put a body in my trunk
+I just let the devil take the wheel
+On my daughters I don't give a fuck
+Every rapper outs another kill
+
+VERSE 2:
+We all know its ya goal to be rich
+N every records glorifying them hoes you can hit
+But what's ironic is the way you approaching this shit
+Motherfuckas flop bout as quick as that dope they can flip
+You think you drake tryna run witcha woes in the six
+Stopping at the bank tryna stunt then you posting a pic
+Fucking up the game that ain't nothin, you know how to flex
+All you need for fame is some money n vocal effects, fuck dat
+Killing em wit the flow then I'm hollering adios
+Anyone fit the mold if an artist has got a pulse
+The slaughters my stompers are at his neck
+I'ma mess I ain't never been properly diagnosed
+So all of you motherfuckas who jocking lil yachty flow
+Dying to be lil pump n you shopping designer clothes
+I's brought up on the coast my homie just bought a boat
+I'll drop em off in the gulf then I'm watching the body float
+Im the coldest motherfucka on this side of the beach
+But hot as can be this southerner supplying the heat
+Roll through ya city like Katrina n demolish ya streets
+Then fucking haunt you in ya sleep n leave the mark of the beast
+They not an MC, they more concerned with mollies n weed
+They follow the sheep, it's obvious dey father is weak
+Dey lacking actual talent n the knowledge to lead
+Then hit the studio n ruin all the quality beats
+Im past being aggravated n happy to slap a hater
+Right upside of his fucking snapback n decapitate em
+Put his ass in a shallow grave I'm the baddest up out the Bay
+I'm dragging em through the river wit the crabs n the alligators
+Over half of these rappers faking the games in the saddest state
+All you need to get status is some racks n a tatted face
+But im back to assassinate em attacking these patty cakers
+Bake em fast as I can and let the ratchet eradicate em</script>
+<script type="text/plain" id="lyr-lookalive">INTRO:
+I'm out of my mind
+All my doctors advise me to take meds
+Or ya'll gunna die
+A slow painful death until ya face red
+You won't look alive
+I don't give a motherfuck what drake said
+Tell joyner let's ride
+If they wanna survive they better play dead
+
+VERSE 1:
+This for ones that said I wouldn't make it
+All the shitty rappers God created
+I won't stop until they rot in hades
+I will sell my soul or even sign with satan
+We are not the same I'm deep inside the matrix
+Thoughts of hatred got me talking crazy
+Plotting all my ways of domination
+As my heart is racing you cannot escape it
+This is bottled anger, lots of danger
+Jeffrey Dahmer with a lama banging
+A combination of Saddam Hussein
+N then Osama Bin Laden bombing nations
+I am 9/11 on a constant basis
+Stephen Paddock letting off in vegas
+Donald trump, Bush and Ronald Reagan
+At the conference table having conversations
+I'll send a motherfucks into limp mode
+Double time shit with the tempo
+Tryna go hard as meek's intro
+Study rhyme schemes then I do the shit tenfold, aye
+Upping the standards you betta come wit the stamina
+I got killas that consider me a kinfolk
+Dumping the hammer gotta secure the parameter
+Bought a fully automatic with extendo's
+Yeah I'ma strive to be top ten
+Big pac nas em 3 stacks jay lauryn hill rakim
+Maybe keep it underground show em I don't fuck around
+Put it down like rittz or a hopsin
+Ghost write for the goats, cyhi, king los
+Lil Wayne, Nickel 9 or a locksmith
+Young kells on his rock shit, Krit said I got this
+Spit it like a mixtape Logic
+Drop hits, fuck all that pop shit
+I'ma do a show at U.N.O. n start a mosh pit
+Never been cautious, never had options
+Started from the bottom coming straight up out the projects
+Work til I'm nauseous, BuRRRge shit is toxic
+Fighting my sleep until I get knocked unconscious
+Or I'm in a coffin, no time for nonsense
+Gotta make a dollar and give it all to my daughters, regardless
+Tell them mothafuckas that want it to come n get it
+I can get it poppin before dey can pop a clip in
+Bitch I been a shooter get shot up like scottie pippen
+I can pick apart ya body then drop it in the Pacific
+I'm the one they try to mimic n copy what I be penning
+Tryna get a piece of the pie out of my percentage
+I ain't bout to try to diss em I'm dying behind the business
+I'ma show up at they spot wit the hittas I'm bout to kill em, lil bitch
+
+HOOK:
+228 until I die, we go live, we go live
+It's another suicide, oh my God, oh my God
+They said they was bout it bout it but they lied, yeah they lied
+I ain't got the fucking time, on my life, on my, wait
+
+VERSE 2:
+You gotta be kidding me though
+Wit all of those hideous clothes
+The syrup sippin' ya'll promote
+This fucking industry's a hoax
+I'm tired of the glitter and gold
+The boujee women all the strippers n hoes
+I wanna get back to the lyrics the passionate spirit
+That bullshit has been exposed
+Tell my family that I love em
+But I don't do all this rapping shit for nothing
+I've had enough wit you rappers that mumble
+You f*****s are fucked if I catch you in public
+I'm bout to scratch the numbers off my gun
+N go back to the slums I'ma black out the cutlass
+Then wait til you live n its national coverage
+To lay you down in front of half the country, like
+That's disturbing, aint a rapper worthy
+This is rap n fury wit some rapid flurries
+Don't know what to call it, I don't have the wording
+But you at my mercy, mom and daddy worried
+This is not a joke I tote the mac for bernie
+Ima grab it firmly then I blast it surely
+Bout to blow yo ass to fucking albuquerque
+Then I'll use ya head to practice taxidermy, like ay
+That's honestly, kill em all andale, it's bombs away
+All of ya'll rappers in dresses probably wear lingerie
+Got a large array, fuck is a holiday, I took the hardaway
+They don't really want no smoke so they hide in the house, they ain't going outside today
+Pull up
+They don't wanna try me I'm liable to start a riot
+Who am I? I'm the one where the root of the problem lies
+I don't lie, I just say what the fuck has been on my mind
+They don't like, tell em go get a ticket n fall in line
+La di da I'm a product that's caught up in all the crime
+On the mic I'm a spark up a fire get traumatized
+On my life, I'ma die for this shit when it's drama time
+Swear to God, boy you don't want a problem it's homicide, playboy
+
+HOOK:
+228 until I die, we go live we go live
+It's another suicide, oh my God, oh my God
+They said they was bout it bout it but they lied, yeah they lied
+They aint worth a fucking life, let em die, wait
+
+VERSE 3:
+Fuck the ones that said I wouldn't make it
+All the shitty rappers God created
+I won't stop until they rot in hades
+I will sell my soul or even sign with satan
+We are not the same I'm deep inside the matrix
+Thoughts of hatred got me talking crazy
+Plotting all my ways of domination
+As my heart is racing you cannot escape it
+This the sharpest razor, a dog with rabies
+The darkest part of brenda's got a baby
+Yo mama crying and yo father praying
+While I'm playing 1980's iron maiden
+I am shady dropping hits intoxicated
+Dre on chronic when he's operating
+Bout to cut you open n you not sedated
+Motherfuck em all, I ain't tryna save em, it's BuRRRge, bitch
+
+OUTRO:
+Yeah, Cryptic Rhythm, Bay Way or no way bitch
+What the fuck more do I need to say
+Better look alive boy</script>
+
+<script>
 {
-  "@context": "https://schema.org",
-  "@type": "MusicGroup",
-  "@id": "https://burrrge.com/#artist",
-  "name": "BuRRRge",
-  "alternateName": ["Burrrge", "Burge", "Burrge", "BuRRRge rapper", "BuRRRge 228", "Burrage"],
-  "url": "https://burrrge.com",
-  "description": "BuRRRge is an independent Southern rapper from Bay St. Louis, Mississippi (the 228). Pronounced \"Burj\" (rhymes with urge), spelled B-U-R-R-R-G-E with three R's. Songwriter and lyricist; known for \"Shieldsborough Drive.\" Cryptic Rhythm LLC.",
-  "genre": ["Southern hip hop", "Hip hop", "Trap"],
-  "foundingLocation": {"@type": "Place", "name": "Bay St. Louis, Mississippi"},
-  "recordLabel": {"@type": "Organization", "name": "Cryptic Rhythm LLC"},
-  "identifier": {"@type":"PropertyValue","propertyID":"ISNI","value":"0000 0005 2810 0537"},
-  "sameAs": [
-    "https://open.spotify.com/artist/1yAaLRTgCuSZftq0LYlBEw",
-    "https://music.apple.com/us/artist/burrrge/1493314687",
-    "https://www.youtube.com/@burrrge",
-    "https://www.instagram.com/burrrge_/",
-    "https://www.tiktok.com/@burrrge",
-    "https://beacons.ai/burrrge",
-    "https://www.wikidata.org/wiki/Q142646928",
-    "https://musicbrainz.org/artist/6999a80d-1432-4950-a14f-7a51c99f93df",
-    "https://isni.org/isni/0000000528100537"
-  ]
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SONGS=[["shieldsborough","Shieldsborough Drive","2020"],["redeye","Red Eye Freestyle","2022"],["makenosense","Make No Sense Freestyle","2022"],["wayout","Way Out Freestyle","2020"],["bop","BOP Freestyle","2020"],["middlechild","Middle Child (Remix)","2020"],["lookalive","Look Alive (Remix)","2018"]].map(([id,t,y])=>({id,t,y,text:document.getElementById("lyr-"+id).textContent.trim()}));
+const BARS=[];
+SONGS.forEach(s=>s.text.split("\n").forEach(l=>{l=l.trim();if(l&&!/:$/.test(l))BARS.push({s,l})}));
+$("#songs").innerHTML=SONGS.map((s,i)=>`<li class="song" id="s-${s.id}"><button aria-expanded="false" aria-controls="l-${s.id}"><span>${esc(s.t)}</span><span>${s.y}</span></button><pre id="l-${s.id}">${s.text.split("\n").map(l=>/:$/.test(l.trim())?`<span class="p">${esc(l.trim().slice(0,-1).toLowerCase())}</span>`:esc(l)).join("\n")}</pre></li>`).join("");
+$("#songs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const li=b.parentElement,o=li.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+const norm=s=>s.toLowerCase().replace(/[’']/g,"");
+function hl(l,q){const i=norm(l).indexOf(norm(q));if(i<0||l.length!==norm(l).length)return esc(l);return esc(l.slice(0,i))+"<mark>"+esc(l.slice(i,i+q.length))+"</mark>"+esc(l.slice(i+q.length))}
+let hits=[];
+$("#q").addEventListener("input",e=>{const q=e.target.value.trim();hits=q.length<2?[]:BARS.filter(b=>norm(b.l).includes(norm(q)));
+ $("#hits").innerHTML=hits.slice(0,30).map(b=>`<li>${hl(b.l,q)}<small>${esc(b.s.t)}</small></li>`).join("")+(hits.length>30?`<li><small>${hits.length-30} more</small></li>`:"")+(q.length>1&&!hits.length?"<li><small>nothing down here</small></li>":"")});
+const site=$("#site"),gate=$("#gate");
+function dive(){site.hidden=false;gate.classList.add("gone");requestAnimationFrame(()=>site.classList.add("in"));setTimeout(()=>{gate.hidden=true;$("#q").blur()},950)}
+$("#go").addEventListener("click",dive);
+if(location.hash==="#in")dive();
 }
 </script>
-
-<section class="bg-home" style="padding-top:0">
-  <p class="tag" style="margin-bottom:16px">Hear it first</p>
-  <div class="links"><a href="https://beacons.ai/burrrge" target="_blank" rel="noopener">Join the email &amp; text list</a></div>
-</section>
-<p style="text-align:center;color:#555;font:12px Helvetica,Arial,sans-serif;padding:20px">&copy; Cryptic Rhythm LLC</p>
-</body></html>
+</body>
+</html>

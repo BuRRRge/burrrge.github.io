@@ -9,8 +9,15 @@
 <style>
   :root{--ink:#8a8f8c;--dim:#5c615e;--faint:#3a3e3c;--line:#1f2220;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   html,body{margin:0;background:#000;color:var(--ink);font-family:Barlow,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body.above{background:#101211 var(--grain)}
   .sky{height:56px;background:#101211 var(--grain)}
-  .surface{height:24px;margin-top:-12px;background:url(wave.png) repeat-x left center/43px 24px}
+  .surface{height:24px;background:url(wave.png) repeat-x left center/43px 24px}
+  .surface.top{margin-top:-12px}
+  body.above .sky,body.above .surface.top{display:none}
+  .sea{position:relative;background:#000;padding:20px 22px 40px;text-align:center}
+  .sea .surface{position:absolute;left:0;right:0;top:-12px}
+  body.under .sea .surface{display:none}
+  body.above .wrap{padding-top:clamp(48px,10vh,96px);padding-bottom:64px}
   .wrap{max-width:440px;margin:0 auto;padding:44px 22px 48px;text-align:center}
   .fin{display:block;width:min(60vw,220px);height:auto;margin:0 auto 26px}
   h1{font-size:15px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:var(--ink)}
@@ -31,15 +38,15 @@
   #done{display:none}
   #done h2{font-size:22px;font-weight:500;letter-spacing:.16em;margin:10px 0 8px;color:var(--ink)}
   #done p{color:var(--dim);font-size:15px;line-height:1.5}
-  .small{color:var(--faint);font-size:11px;margin-top:26px;line-height:1.5}
+  .small{color:var(--faint);font-size:11px;margin:0;line-height:1.5}
   .small a{color:var(--dim)}
   .votes{margin:26px 0 4px;text-align:left}
   .votes h3{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;text-align:center}
   .v{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;background:transparent;color:var(--ink);border:1px solid var(--line);font:inherit;font-size:15px;font-weight:500;letter-spacing:.08em;padding:15px;cursor:pointer;text-align:center;text-transform:none}
   .v.on{background:#101211;color:#a7aca9;border-color:var(--ink)}
   #thanks{color:var(--dim);font-size:14px;min-height:20px;margin-top:12px;text-align:center}
-</style></head><body>
-<div class="sky"></div><div class="surface" aria-hidden="true"></div>
+</style></head><body class="above">
+<div class="sky"></div><div class="surface top" aria-hidden="true"></div>
 <div class="wrap">
   <a href="https://burrrge.com/"><img class="fin" src="fin.png" width="800" height="440" alt="BuRRRge"></a>
   <h1>〜 The 228 Wave 〜</h1>
@@ -65,6 +72,7 @@
     <h2>YOU'RE IN, FAM.</h2>
     <p>Play the demos, run back what hits, then vote below. DM me anytime on Instagram @burrrge_. That's really me, not a team.</p>
     <a class="open" id="go" href="#" target="_blank" rel="noopener">Play the demos</a>
+    <a class="open" href="https://burrrge.com/#in">Enter burrrge.com</a>
     <div class="votes">
       <h3>Vote: what drops next?</h3>
       <button class="v" data-s="Ya I Said It">Ya I Said It</button>
@@ -75,6 +83,9 @@
     </div>
   </div>
 
+</div>
+<div class="sea">
+  <div class="surface" aria-hidden="true"></div>
   <p class="small">Cryptic Rhythm / BuRRRge &middot; <a href="https://burrrge.com/">burrrge.com</a><br>Your info stays with BuRRRge. Never sold.</p>
 </div>
 <script>
@@ -82,7 +93,7 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeVRpBFR8L6bzcH3RozYhdmsRzlCnXHdB1DiPXS2u1F3bIPvw/formResponse';
   var V = 'aHR0cHM6Ly91bnRpdGxlZC5zdHJlYW0vbGlicmFyeS9wcm9qZWN0L2JQZGpiTjNvSU95bzRkeWxoY0ZXcg==';
   var f = document.getElementById('f'), done = document.getElementById('done'), err = document.getElementById('err'), b = document.getElementById('b');
-  function unlock(){ document.getElementById('go').href = atob(V); f.style.display = 'none'; done.style.display = 'block'; }
+  function unlock(){ document.getElementById('go').href = atob(V); f.style.display = 'none'; done.style.display = 'block'; document.body.className = 'under'; window.scrollTo(0,0); }
   try { if (localStorage.getItem('vault_in') === '1') unlock(); } catch(x) {}
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
