@@ -1,0 +1,20 @@
+{
+ "sample": true,
+ "day1": "",
+ "listeners": 18420,
+ "listeners_yesterday": 17216,
+ "income_pct": 14,
+ "middle": "hooks",
+ "hooks": {"song": "untitled demo", "rows": [["A", 412], ["B", 688], ["C", 301]]},
+ "cuts": [["raw", 22], ["relentless", 41], ["refined", 29]],
+ "release": {"song": "single #1", "streams": [3120, 2480, 2210, 2050, 1990, 2240, 2600], "saves": 1870, "days_to_single": 14},
+ "ticker": [["228 wave members", "312"], ["followers", "9,840"], ["saves this week", "1,206"], ["top recruiter", "sample fan, 9 joined"]],
+ "stops": [
+  {"at": 10000, "ft": 8000, "reward": "an unreleased hook from the roughs", "link": ""},
+  {"at": 20000, "ft": 6500, "reward": "", "link": ""},
+  {"at": 50000, "ft": 5000, "reward": "", "link": ""},
+  {"at": 100000, "ft": 3000, "reward": "", "link": ""},
+  {"at": 250000, "ft": 1000, "reward": "", "link": ""},
+  {"at": 500000, "ft": 0, "reward": "the breach", "link": ""}
+ ]
+}

@@ -28,8 +28,14 @@
   input[type=text],input[type=email],input[type=tel]{width:100%;box-sizing:border-box;background:#000;border:1px solid var(--line);color:var(--ink);font:inherit;font-size:17px;padding:14px 12px;border-radius:0}
   input::placeholder{color:var(--faint)}
   input:focus{outline:none;border-color:var(--dim)}
-  .consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;font-size:11.5px;line-height:1.45;color:var(--dim)}
-  .consent input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:#5c615e}
+  .textme{display:flex;gap:14px;align-items:center;margin:22px 0 8px;padding:16px;border:1px solid var(--dim);cursor:pointer;text-transform:none;letter-spacing:0;font-size:16px;line-height:1.4;color:var(--ink)}
+  .textme input{width:28px;height:28px;flex:none;margin:0;accent-color:#a7aca9;cursor:pointer}
+  .textme b{display:block;font-size:20px;font-weight:500;letter-spacing:.08em;color:#a7aca9;margin-bottom:2px}
+  .textme:has(input:checked){border-color:#a7aca9}
+  .fine{font-size:12.5px;line-height:1.5;color:var(--dim);margin:0 0 4px}
+  .mylink{margin-top:22px;padding:14px;border:1px solid var(--line);text-align:left}
+  .mylink p{margin:0;color:var(--dim);font-size:14px;line-height:1.5}
+  .mylink code{display:block;margin:8px 0 0;color:var(--ink);font-size:15px;overflow-wrap:anywhere;font-family:inherit}
   button,.open{display:block;width:100%;box-sizing:border-box;margin-top:20px;background:transparent;color:var(--ink);border:1px solid var(--dim);font:inherit;font-size:15px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:17px;cursor:pointer;text-decoration:none;text-align:center}
   button:hover,.open:hover{border-color:var(--ink)}
   button:focus-visible,.open:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
@@ -64,10 +70,11 @@
     <input id="e" type="email" autocomplete="email" inputmode="email" required>
     <label for="p">Phone</label>
     <input id="p" type="tel" autocomplete="tel" inputmode="tel" placeholder="(228) 555-0123" required>
-    <div class="consent">
-      <input id="c" type="checkbox" checked>
-      <span>Text and email me new music, the vote, and drops from BuRRRge. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out anytime. Consent isn't required to unlock the demos.</span>
-    </div>
+    <label class="textme" for="c">
+      <input id="c" type="checkbox">
+      <span><b>Text me</b>Yes, text and email me new music, the vote and drops from BuRRRge.</span>
+    </label>
+    <p class="fine">Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out anytime. You don't have to say yes to get in: you unlock the demos and surfacing either way, and I'll email you your surfacing link.</p>
     <button id="b" type="submit">Join the Wave</button>
     <div class="err" id="err"></div>
   </form>
@@ -79,6 +86,8 @@
     <div class="txtbtns"><a class="open" href="sms:+12259932637">Text me</a><a class="open" href="https://wa.me/12259932637" target="_blank" rel="noopener">WhatsApp me</a></div>
     <p class="txt">DM me anytime on Instagram <a href="https://www.instagram.com/burrrge_/" target="_blank" rel="noopener">@burrrge_</a>. That's really me, not a team.</p>
     <a class="open" id="go" href="#" target="_blank" rel="noopener">Play the demos</a>
+    <a class="open" href="/surfacing/">Watch me surface ▽</a>
+    <div class="mylink"><p>Your wave link. Whoever brings in the most people gets a shout-out on camera at the next stop.</p><code id="mine"></code><button type="button" id="cpy" style="margin-top:12px">Copy my link</button></div>
     <a class="open" href="https://burrrge.com/#in">Enter burrrge.com</a>
     <div class="votes">
       <h3>Vote: what drops next?</h3>
@@ -100,7 +109,12 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeVRpBFR8L6bzcH3RozYhdmsRzlCnXHdB1DiPXS2u1F3bIPvw/formResponse';
   var V = 'aHR0cHM6Ly91bnRpdGxlZC5zdHJlYW0vbGlicmFyeS9wcm9qZWN0L2JQZGpiTjNvSU95bzRkeWxoY0ZXcg==';
   var f = document.getElementById('f'), done = document.getElementById('done'), err = document.getElementById('err'), b = document.getElementById('b');
-  function unlock(){ document.getElementById('go').href = atob(V); f.style.display = 'none'; done.style.display = 'block'; document.body.className = 'under'; window.scrollTo(0,0); }
+  var REF = (new URLSearchParams(location.search).get('r') || '').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20);
+  try { if (REF) localStorage.setItem('wave_ref', REF); else REF = localStorage.getItem('wave_ref') || ''; } catch(x) {}
+  function myCode(n){ var c=''; try { c = localStorage.getItem('wave_code') || ''; } catch(x) {} if (!c && n) { c = n.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10) + Math.floor(100 + Math.random()*900); try { localStorage.setItem('wave_code', c); } catch(x) {} } return c; }
+  function showMine(){ var c = myCode(''); var el = document.getElementById('mine'); if (el && c) el.textContent = 'https://burrrge.com/wave/?r=' + c; }
+  document.getElementById('cpy').addEventListener('click', function(){ var t = document.getElementById('mine').textContent, b2 = this; if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ b2.textContent = 'Copied'; }, function(){}); });
+  function unlock(){ showMine(); document.getElementById('go').href = atob(V); f.style.display = 'none'; done.style.display = 'block'; document.body.className = 'under'; window.scrollTo(0,0); }
   try { if (localStorage.getItem('vault_in') === '1') unlock(); } catch(x) {}
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
@@ -114,7 +128,8 @@
     d.append('entry.1468858611', n);
     d.append('entry.1346195594', e);
     d.append('entry.158785732', p);
-    d.append('entry.1895464211', (c ? 'YES texts+email' : 'NO') + ' | ' + new Date().toISOString() + ' | ' + location.href);
+    var code = myCode(n);
+    d.append('entry.1895464211', (c ? 'YES texts+email' : 'NO') + ' | ' + new Date().toISOString() + ' | ' + location.href + ' | code:' + code + (REF && REF !== code ? ' | ref:' + REF : ''));
     var finish = function(){ try { localStorage.setItem('vault_in','1'); localStorage.setItem('wave_me', JSON.stringify([n,e,p])); } catch(x) {} unlock(); };
     fetch(FORM, {method:'POST', mode:'no-cors', body:d}).then(finish, finish);
     setTimeout(finish, 2500);
