@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>BuRRRge (Burj) | Rapper from Bay St. Louis, Mississippi</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#101211"><meta property="og:image" content="https://burrrge.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BuRRRge fin logo above the water line, with the water triangle below"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="BuRRRge (pronounced Burj, rhymes with urge; often searched as Burge, Burrge or Burrage) is an independent, pen-first Southern rapper from Bay St. Louis, Mississippi, the 228. cold blooded rap from the muddy deep ▽">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://burrrge.com/">
@@ -28,8 +29,12 @@ button,input{font:inherit;color:inherit}
 #gate{position:fixed;inset:0;display:grid;place-items:center;text-align:center;transition:opacity .8s ease;z-index:2;background:#101211 var(--grain)}
 #gate.gone{opacity:0;pointer-events:none}
 #gate .fin{width:min(76vw,420px)}
-#go{margin-top:44px;background:none;border:1px solid var(--dim);padding:12px 34px;min-height:44px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
-#go:hover{border-color:var(--ink)}
+#go{margin-top:40px;background:none;border:0;padding:14px 24px;min-height:44px;cursor:pointer;color:#a7aca9;display:inline-flex;flex-direction:column;align-items:center;gap:12px}
+#go svg{display:block;transition:transform .3s ease,color .3s ease;animation:breathe 4s ease-in-out infinite}
+#go span{font-size:12px;letter-spacing:.35em;color:var(--dim);text-transform:lowercase}
+#go:hover svg,#go:focus-visible svg{transform:translateY(4px);color:#C9CDD1}
+#go:hover span{color:var(--ink)}
+@keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
 /* main */
 .surface{height:24px;background:url(wave.png) repeat-x left center/43px 24px}
 #gate .surface{position:absolute;left:0;right:0;bottom:clamp(24px,8vh,72px)}
@@ -72,14 +77,14 @@ ol{list-style:none;margin:0;padding:0}
 .about{margin-top:72px;font-size:13px;color:var(--dim);text-align:center}
 .about p{margin:0 0 6px}
 footer{margin-top:40px;font-size:12px;color:var(--faint);text-align:center}
-@media(prefers-reduced-motion:reduce){#gate,#site{transition:none}}
+@media(prefers-reduced-motion:reduce){#gate,#site{transition:none}#go svg{animation:none;transition:none}}
 </style>
 </head>
 <body>
 <div id="gate">
 <div>
 <img class="fin" src="fin.png" width="800" height="440" alt="BuRRRge">
-<button id="go">SUBMERGE</button>
+<button id="go" aria-label="Enter"><svg viewBox="0 0 64 56" width="76" height="66" aria-hidden="true"><path d="M6 6h52L32 50z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>submerge</span></button>
 </div>
 <div class="surface" aria-hidden="true"></div>
 </div>
