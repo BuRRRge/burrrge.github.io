@@ -2,106 +2,95 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>surfacing ▽ | BuRRRge</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#101211"><meta property="og:image" content="https://burrrge.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BuRRRge fin logo above the water line, with the water triangle below"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="description" content="surfacing ▽ the climb from the abyss to the surface. For the 228 wave.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="surfacing ▽ the climb from 33 ft down to the surface: 33,000 streams a day. For the 228 wave.">
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--silver:#C9CDD1;--white:#F2F3F4;--dim:#8a8f8c;--faint:#5c615e;--red:#9B1B14;--line:#22384c;
+:root{color-scheme:dark;--silver:#C9CDD1;--white:#d3d6d9;--dim:#8a8f8c;--faint:#5c615e;--red:#9B1B14;
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#000;color:var(--silver);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{margin:0;height:100%;background:#000;color:var(--silver);font:15px/1.4 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 a{color:var(--white)}
-.big,.hook,h1{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0;color:var(--white)}
-.sky{height:56px;background:#101211 var(--grain)}
-.surf{height:24px;background:url(/wave.png) repeat-x left center/43px 24px;margin-top:-12px;position:relative}
-.wrap{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 56px}
-.fin{display:block;width:min(46vw,180px);height:auto}
-h1{font-size:clamp(40px,7vw,60px);margin-top:10px}
-.note{font-size:14px;color:var(--dim)}
+.big,.hook,h1{font-family:"League Gothic",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1;margin:0;color:var(--white)}
 :focus-visible{outline:2px solid var(--white);outline-offset:2px}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;font:500 14px Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--silver);background:transparent;border:1px solid var(--faint);min-height:44px;padding:0 18px;cursor:pointer;text-decoration:none}
-button:hover,.btn:hover{border-color:var(--silver)}
-.mon{position:relative;container-type:inline-size;border:1px solid #1d3247;overflow:hidden;background:var(--wbg,#0F2233);margin-top:22px}
-.mon::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
-.mon::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain)}
-.vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12cqw rgba(0,0,0,.6)}
-.rays{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(201,205,209,var(--ray,.05)),transparent 40%)}
-.mon.wide{aspect-ratio:16/9}.mon.tall{aspect-ratio:9/16;max-width:420px;margin-inline:auto}
-.osd{position:absolute;z-index:2;display:flex;gap:.6em;align-items:center;font:500 2cqw "Barlow Semi Condensed",sans-serif;color:var(--dim);left:4cqw;top:1.8cqw}
-.tall .osd{font-size:3.6cqw;left:7cqw;top:6cqw}
-.rec{width:.7em;height:.7em;border-radius:50%;background:var(--red)}
-.samp{position:absolute;z-index:2;right:2cqw;top:1.6cqw;font:600 1.6cqw Barlow,sans-serif;color:#000;background:var(--dim);padding:.15em .5em}
-.tall .samp{font-size:3.2cqw}
-.lab{font:600 2.1cqw "Barlow Semi Condensed",sans-serif;color:var(--dim)}
-.tall .lab{font-size:4.3cqw}
-.bar{height:1.4cqw;background:rgba(201,205,209,.12);position:relative;overflow:hidden}
-.tall .bar{height:2.6cqw}
-.bar i{position:absolute;inset:0 auto 0 0;background:var(--silver)}
-.bar i.red{background:var(--red)}
-.gauge{position:relative;width:100%;height:100%;border-left:1px solid rgba(201,205,209,.35)}
+/* top: thin sky + wave, then logo and title on one line */
+.top{position:relative;background:#101211 var(--grain);padding:8px max(3vw,12px) 14px;display:flex;align-items:center;gap:12px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:16px;background:url(/wave.png) repeat-x left center/29px 16px;pointer-events:none}
+.top img{height:30px;width:auto;display:block}
+.top h1{font-size:30px;letter-spacing:.01em}
+.top .sub{margin-left:auto;font:500 13px "Barlow Semi Condensed",sans-serif;color:var(--dim);text-align:right}
+@media(max-width:400px){.top .sub{display:none}}
+/* the water: fills whatever height is left */
+.mon{position:relative;container-type:size;overflow:hidden;background:var(--wbg,#04080D);margin:8px max(3vw,12px) 0;border:1px solid #1d3247}
+.mon::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px)}
+.mon::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:var(--grain)}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 min(12cqw,90px) rgba(0,0,0,.6)}
+.rays{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(201,205,209,var(--ray,.04)),transparent 45%)}
+.ripple{position:absolute;inset:0;pointer-events:none} /* room for the slow ripple, next step */
+.osd{position:absolute;z-index:2;left:14px;top:10px;display:flex;gap:.5em;align-items:center;font:500 12px "Barlow Semi Condensed",sans-serif;color:var(--dim)}
+.rec{width:.65em;height:.65em;border-radius:50%;background:var(--red)}
+.lab{font:600 12px "Barlow Semi Condensed",sans-serif;color:var(--dim);letter-spacing:.02em}
+.pan{background:rgba(3,8,13,.5);border:1px solid rgba(201,205,209,.14);padding:10px 12px}
+/* layout inside the water */
+.in{position:relative;z-index:2;height:100%;display:grid;padding:34px 16px 0 22px;gap:4px 18px;
+ grid-template-columns:minmax(64px,13cqw) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"g h" "g n" "t t"}
+.gw{grid-area:g;padding:14px 0 18px}
+.hero{grid-area:h;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.hero .dep{font-size:clamp(40px,min(15cqw,13cqh),120px)}
+.hero .big.st{font-size:clamp(48px,min(22cqw,18cqh),170px)}
+.hero .go{font:600 14px "Barlow Semi Condensed",sans-serif;color:var(--silver);margin-top:4px}
+.next{grid-area:n;margin-bottom:10px}
+.next .hook{font-size:clamp(22px,min(7cqw,5.2cqh),40px);margin:2px 0}
+.next .un{font-size:13px;color:var(--silver)}
+.next .hz{margin-top:6px;padding-top:6px;border-top:1px solid rgba(201,205,209,.14)}
+@container (min-width:720px) and (min-aspect-ratio:1/1){
+ .in{grid-template-columns:minmax(90px,9cqw) minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"g h n" "t t t";padding:40px 3cqw 0 4cqw;gap:0 3cqw}
+ .hero .dep{font-size:clamp(40px,min(6cqw,12cqh),110px)}
+ .hero .big.st{font-size:clamp(56px,min(13cqw,24cqh),220px)}
+ .next{align-self:center;margin:0}
+ .osd,.lab{font-size:14px}.hero .go{font-size:17px}
+}
+/* the gauge */
+.gauge{position:relative;height:100%;border-left:1px solid rgba(201,205,209,.35)}
+.gtop{position:absolute;left:0;right:0;top:0;height:14px;background:url(/wave.png) repeat-x left top/25px 14px;opacity:.8;transform:translateY(-55%)}
+.frost{position:absolute;left:0;right:0;bottom:0;height:calc(100%/33);background:linear-gradient(180deg,rgba(242,243,244,0),rgba(214,224,232,.16));border-top:1px dotted rgba(242,243,244,.14)}
 .lvl{position:absolute;left:0;right:0;border-top:1px dashed rgba(201,205,209,.28)}
-.lvl span{position:absolute;left:.8em;top:-.75em;font:600 1.55cqw "Barlow Semi Condensed",sans-serif;color:var(--dim);white-space:nowrap}
-.tall .lvl span{font-size:3cqw}
+.lvl span{position:absolute;left:8px;top:-.8em;font:600 11px/1.15 "Barlow Semi Condensed",sans-serif;color:var(--dim);white-space:nowrap}
+.lvl span i{font-style:normal;display:block;color:var(--faint)}
 .lvl.past{border-top-style:solid;border-top-color:rgba(242,243,244,.6)}.lvl.past span{color:var(--white)}
-.me{position:absolute;left:-.7em;width:1.4em;height:1.2em;background:var(--white);clip-path:polygon(0 0,100% 0,50% 100%);transform:translateY(-50%);filter:drop-shadow(0 0 .3em rgba(242,243,244,.35))}
+.me{position:absolute;left:-8px;width:16px;height:14px;background:#F2F3F4;clip-path:polygon(0 0,100% 0,50% 100%);transform:translateY(-50%);filter:drop-shadow(0 0 4px rgba(242,243,244,.35))}
 .trail{position:absolute;left:-1px;width:3px;bottom:0;background:var(--silver)}
-.gtop{position:absolute;left:0;right:0;top:0;height:1.2em;background:url(/wave.png) repeat-x left top/2.6em 1.45em;opacity:.8;transform:translateY(-55%)}
-.flash{animation:fl 1.1s steps(2,end) 3}
-@keyframes fl{0%{background-color:var(--red)}100%{background-color:transparent}}
-@media(prefers-reduced-motion:reduce){.flash{animation:none;background-color:var(--red)}.track{animation:none!important}}
-.dash{position:relative;z-index:1;display:grid;grid-template-columns:9cqw minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:2cqw;padding:6cqw 3cqw 0 4cqw;height:100%}
-.gw{padding:2cqw 0 1cqw}
-.hero{display:flex;flex-direction:column;gap:.8cqw;padding:1.2cqw 1.6cqw}
-.hero .big{font-size:12.5cqw}.hero .dep{font-size:5.6cqw}
-.pan{background:rgba(3,8,13,.5);border:1px solid rgba(201,205,209,.14);padding:1.4cqw 1.6cqw}
-.side{display:flex;flex-direction:column;gap:1.6cqw}
-.mid .hook{font-size:3.3cqw}
-.rowb{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.2em;gap:.8cqw;align-items:center;font:600 1.85cqw "Barlow Semi Condensed",sans-serif;margin-top:.7cqw}
-.tall .rowb{font-size:4cqw;margin-top:1.6cqw}
-.rowb span:last-child{text-align:right}
-.ticker{grid-column:1/4;overflow:hidden;border-top:1px solid rgba(201,205,209,.18);margin:0 -3cqw 0 -4cqw;padding:1cqw 0;white-space:nowrap;background:rgba(0,0,0,.35)}
-.track{display:inline-block;font:600 1.9cqw "Barlow Semi Condensed",sans-serif;animation:tk 40s linear infinite}
+.vinyl{position:absolute;left:0;bottom:-14px;font:500 9px "Barlow Semi Condensed",sans-serif;color:rgba(138,143,140,.35)}
+/* the moving strip along the bottom */
+.ticker{grid-area:t;overflow:hidden;border-top:1px solid rgba(201,205,209,.18);margin:0 -16px 0 -22px;padding:7px 0;white-space:nowrap;background:rgba(0,0,0,.35)}
+@container (min-width:720px) and (min-aspect-ratio:1/1){.ticker{margin:0 -3cqw 0 -4cqw}}
+.track{display:inline-block;font:600 13px "Barlow Semi Condensed",sans-serif;animation:tk 40s linear infinite}
 .track b{color:var(--white);font-weight:600}
 @keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.inc .big{font-size:6.6cqw}
-.foot{font:500 1.6cqw Barlow,sans-serif;color:var(--dim)}
-.pc{position:absolute;inset:0;z-index:1;padding:15cqw 7cqw 8cqw;display:flex;flex-direction:column;gap:3cqw}
-.pc .hook{font-size:8.6cqw}.pc .foot{font-size:3.4cqw;margin-top:auto}
-.pcg{display:grid;grid-template-columns:15cqw minmax(0,1fr);gap:5cqw;flex:1}
-.lock{position:absolute;inset:0;z-index:3;display:grid;place-items:center;text-align:center;padding:6cqw;background:rgba(2,5,9,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.lock p{margin:12px 0 0;color:var(--silver)}
-.lock .btn{margin-top:18px;color:var(--white);letter-spacing:.12em;text-transform:none;font-size:16px}
-.stops{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
-.stops li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.stops b{font:400 26px "League Gothic",Impact,sans-serif;color:var(--white)}
-.stops .no{color:var(--faint)}
-.share{margin-top:28px;border:1px solid var(--line);padding:16px}
-.share code{display:block;margin:8px 0;color:var(--white);overflow-wrap:anywhere;font-size:15px}
-body.obs{background:transparent}body.obs .chrome{display:none}body.obs .wrap{max-width:none;padding:0}body.obs .mon{margin:0;border:0;width:100vw;height:100vh;max-width:none;aspect-ratio:auto}
+.flash{animation:fl 1.1s steps(2,end) 3}
+@keyframes fl{0%{background-color:var(--red)}100%{background-color:transparent}}
+.breach{background:#1C2620;padding:10px 16px;align-self:center;justify-self:start}
+@media(prefers-reduced-motion:reduce){.track,.flash{animation:none}}
+.lock{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(2,5,9,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lock p{margin:10px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 13px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);background:transparent;border:1px solid var(--faint);min-height:40px;padding:0 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--silver)}
+.lock .btn{margin-top:14px;color:var(--white);text-transform:none;letter-spacing:.1em;font-size:15px}
+/* bottom line */
+.foot{display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px) max(8px,env(safe-area-inset-bottom));font-size:12px;color:var(--dim)}
+.foot .tag{margin-right:auto}
+.foot .btn{min-height:34px;font-size:11px}
+body.obs{background:transparent;grid-template-rows:minmax(0,1fr)}body.obs .top,body.obs .foot{display:none}body.obs .mon{margin:0;border:0}
 </style>
 </head>
 <body>
-<div class="chrome"><div class="sky"></div><div class="surf" aria-hidden="true"></div></div>
-<div class="wrap">
- <div class="chrome">
-  <a href="/"><img class="fin" src="/fin.png" width="800" height="440" alt="BuRRRge"></a>
-  <h1>surfacing ▽</h1>
-  <p class="note">the climb from the abyss to the surface. 500K monthly listeners is the surface.</p>
- </div>
- <div class="mon" id="m" aria-live="polite"></div>
- <div class="chrome" id="extra">
-  <p class="note" id="upd"></p>
-  <h2 class="hook" style="font-size:34px;margin-top:30px">decompression stops</h2>
-  <ul class="stops" id="stops"></ul>
-  <div class="share" id="share" hidden><div class="lab" style="font-size:14px">your wave link. whoever brings in the most people gets the shout-out at the next stop.</div><code id="mylink"></code><button type="button" id="cp">Copy my link</button> <span class="note" id="cpd"></span></div>
-  <p class="note" style="margin-top:40px">No team. No label. Just BuRRRge and the code.</p>
- </div>
-</div>
+<header class="top"><a href="/"><img src="/fin.png" width="800" height="440" alt="BuRRRge"></a><h1>surfacing ▽</h1><span class="sub">33,000 streams a day is the surface</span></header>
+<main class="mon" id="m" aria-live="polite"></main>
+<footer class="foot"><span class="tag">No team. No label. Just BuRRRge and the code.</span><button class="btn" type="button" id="cp" hidden>copy my wave link</button><span id="cpd"></span></footer>
 <script>
 {
 const KEY='wave-198f7ea467';
@@ -109,50 +98,43 @@ const Q=new URLSearchParams(location.search),VIEW=Q.get('view');
 let member=false;
 try{if(location.hash==='#'+KEY){localStorage.setItem('vault_in','1');history.replaceState(null,'',location.pathname+location.search)}member=localStorage.getItem('vault_in')==='1'}catch(e){member=location.hash==='#'+KEY}
 if(VIEW==='obs'||VIEW==='card'){document.body.classList.add('obs');member=true}
-const MAX=10000;let D=null,mod='';
+const MAX=33,PER=1000;
+let D=null,mod='';
 const fmt=n=>Number(n).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function stops(){return [{at:0,ft:MAX}].concat((D.stops||[]).map(s=>({at:+s.at,ft:+s.ft,reward:s.reward,link:s.link})))}
-function depth(L){const s=stops();if(L>=s.at(-1).at)return s.at(-1).ft;for(let i=1;i<s.length;i++)if(L<s[i].at){const a=s[i-1],b=s[i];return Math.round(a.ft-(L-a.at)/(b.at-a.at)*(a.ft-b.ft))}return 0}
+const k=n=>n>=1000?(n/1000)+'K':n;
+const depth=s=>Math.max(0,MAX-s/PER);
+const ftTxt=f=>f===0?'0':(Math.round(f*10)/10).toFixed(1);
 function mix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 function water(ft){const t=1-ft/MAX;return t<.5?mix('#04080D','#0F2233',t*2):mix('#0F2233','#2B4E6E',(t-.5)*2)}
-function bar(n,g,red){return `<div class="bar"><i class="${red?'red':''}" style="width:${Math.max(0,Math.min(100,n/g*100)).toFixed(2)}%"></i></div>`}
-function dayN(){if(!D.day1)return '';const a=new Date(D.day1+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.floor((b-a)/864e5)+1}
-function gauge(L){const ft=depth(L),y=ft/MAX*100;return `<div class="gauge"><div class="gtop"></div>${stops().map(s=>`<div class="lvl ${L>=s.at&&s.at>0?'past':''}" style="top:${s.ft/MAX*100}%"><span>${fmt(s.ft)} ft</span></div>`).join('')}<div class="trail" style="top:${y}%"></div><div class="me" style="top:${y}%"></div></div>`}
-function nextStop(L){return stops().find(s=>s.at>L)}
-const k=n=>n>=1000?(n/1000)+'K':n;
-function midPanel(){const m=D.middle;
- if(m==='hooks'&&D.hooks){const r=D.hooks.rows||[],mx=Math.max(1,...r.map(x=>+x[1]));return `<div class="lab">hook test · untitled plays</div><div class="hook">${esc(D.hooks.song)} ▽</div>${r.map(x=>`<div class="rowb"><span>${esc(x[0])}</span>${bar(x[1],mx,+x[1]===mx)}<span>${fmt(x[1])}</span></div>`).join('')}`}
- if(m==='cuts'&&D.cuts){const r=D.cuts,mx=Math.max(1,...r.map(x=>+x[1]));return `<div class="lab">cut test · saves per 1K views</div><div class="hook">same clip, three cuts</div>${r.map(x=>`<div class="rowb" style="grid-template-columns:5.4em minmax(0,1fr) 2.6em"><span>${esc(x[0])}</span>${bar(x[1],mx,+x[1]===mx)}<span>${fmt(x[1])}</span></div>`).join('')}`}
- if(m==='release'&&D.release){const s=D.release.streams||[],mx=Math.max(1,...s);return `<div class="lab">release week · streams by day</div><div class="hook">${esc(D.release.song)} ▽</div>${s.map((x,i)=>`<div class="rowb"><span>d${i+1}</span>${bar(x,mx,true)}<span>${(x/1000).toFixed(1)}K</span></div>`).join('')}`}
- const n=nextStop(D.listeners);return `<div class="lab">next stop</div><div class="hook">${n?k(n.at)+' · '+fmt(n.ft)+' ft':'surfaced'}</div><div class="lab" style="margin-top:1cqw">${n&&n.reward?'unlocks: '+esc(n.reward):''}</div>`}
-function incHTML(){if(D.income_pct==null||D.income_pct==='')return '';return `<div class="pan inc" style="margin-top:auto"><div class="lab">music income meter</div><div style="display:flex;gap:1.4cqw;align-items:baseline;flex-wrap:wrap"><span class="big">${esc(D.income_pct)}%</span><span class="lab">of living off the music</span></div>${bar(D.income_pct,100)}</div>`}
+function stops(){return (D.stops||[]).map(x=>({at:+x.at,ft:+x.ft,ml:x.ml,reward:x.reward,link:x.link}))}
+function gauge(s){const ft=depth(s),y=ft/MAX*100;
+ const lv=[{ft:MAX,at:0}].concat(stops()).map(x=>`<div class="lvl ${s>=x.at&&x.at>0?'past':''}" style="top:${x.ft/MAX*100}%"><span>${x.ft} ft<i>${x.at?k(x.at):''}</i></span></div>`).join('');
+ return `<div class="gauge"><div class="gtop"></div><div class="frost"></div>${lv}<div class="trail" style="top:${y}%"></div><div class="me" style="top:${y}%"></div><span class="vinyl">33⅓</span></div>`}
+function dayN(){if(!D.day0)return '';const a=new Date(D.day0+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.floor((b-a)/864e5)}
 function render(){
- const L=+D.listeners||0,Y=+D.listeners_yesterday||0,ft=depth(L),nx=nextStop(L),d=dayN(),m=document.getElementById('m');
- const gain=Y?L-Y:null,crossed=stops().some(s=>s.at>0&&Y&&Y<s.at&&L>=s.at);
- const tall=VIEW==='card'||(VIEW!=='obs'&&m.parentElement.clientWidth<640);
- m.className='mon '+(tall?'tall':'wide');
- const osd=`<div class="rays"></div><div class="osd"><span class="rec"></span>${d?'day '+d+' · ':''}${new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}</div>${D.sample?'<span class="samp">sample</span>':''}<div class="vig"></div>`;
- const tk=(D.ticker||[]).map(t=>`${esc(t[0])} <b>${esc(t[1])}</b>`).join(' &nbsp;·&nbsp; ');
- const togo=nx?`${fmt(nx.at-L)} to ${k(nx.at)}`:'surfaced';
- const gainTxt=gain!=null?`${gain>=0?'+':''}${fmt(gain)} today · `:'';
- let h;
- if(tall){h=`${osd}<div class="pc"><div class="hook">${d?'day '+d+': ':''}surfacing</div><div class="pcg"><div style="padding:2cqw 0">${gauge(L)}</div><div style="display:flex;flex-direction:column;gap:2.4cqw" id="hero"><div class="lab">depth</div><div class="big" style="font-size:22cqw">${fmt(ft)} ft</div><div class="lab">monthly listeners</div><div class="big" style="font-size:17cqw">${fmt(L)}</div><div class="lab" style="color:var(--silver)">${gainTxt}${togo}</div></div></div><div class="foot">follow the ascent ▽</div></div>`}
- else{h=`${osd}<div class="dash"><div class="gw">${gauge(L)}</div><div class="hero" id="hero"><div class="lab">depth</div><div class="big dep">${fmt(ft)} ft</div><div class="lab" style="margin-top:.6cqw">spotify monthly listeners</div><div class="big">${fmt(L)}</div><div class="lab" style="color:var(--silver)">${gainTxt}${togo}</div>${incHTML()}</div><div class="side"><div class="pan mid" style="flex:1">${midPanel()}</div><div class="foot">no team. no label. just burrrge and the code. ▽</div></div>${tk?`<div class="ticker"><span class="track">${tk} &nbsp;·&nbsp; ${tk} &nbsp;·&nbsp;</span></div>`:''}</div>`}
- if(!member)h+=`<div class="lock"><div><div class="hook" style="font-size:34px">still under the water.</div><p>the ascent is live for the 228 wave.</p><a class="btn" href="/wave/">join the 228 wave ≈</a></div></div>`;
+ const S=stops(),s=+D.streams||0,Y=+D.streams_yesterday||0,ft=depth(s),nx=S.find(x=>x.at>s),m=document.getElementById('m');
+ const crossed=S.some(x=>Y&&Y<x.at&&s>=x.at);
+ const day=dayN();
+ const tk=(D.ticker||[]).map(t=>`${esc(t[0])} <b>${esc(t[1])}</b>`).concat(mod?[`numbers updated <b>${esc(mod)}</b>`]:[]).join(' &nbsp;·&nbsp; ');
+ const go=nx&&nx.ft>0?fmt(nx.at-s)+' to stop '+(S.indexOf(nx)+1):(ft===0?'the surface.':fmt(33000-s)+' to the surface');
+ const rw=x=>{if(!x.reward)return '';if(member&&s>=x.at&&x.link&&/^https:\/\//.test(x.link))return `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.reward)}</a>`;return esc(x.reward)};
+ let h=`<div class="ripple"></div><div class="rays"></div><div class="osd"><span class="rec"></span>${day!==''?'day '+day+' · ':''}${new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:false})}</div><div class="vig"></div>
+ <div class="in"><div class="gw">${gauge(s)}</div>
+ <div class="hero ${ft===0?'breach':''}" id="hero"><div class="lab">depth</div><div class="big dep">${ftTxt(ft)} ft</div><div class="lab" style="margin-top:6px">spotify streams a day</div><div class="big st">${fmt(s)}</div><div class="go">${go}</div></div>
+ <div class="pan next">${ft>0&&nx?`<div class="lab">next stop · ${nx.ft} ft</div><div class="hook">${fmt(nx.at)} a day</div><div class="un">${nx.ml?'about '+esc(nx.ml)+' monthly listeners · ':''}unlocks: ${rw(nx)}</div>`:`<div class="lab">surfaced</div><div class="hook">33,000 a day</div>`}<div class="hz lab">${ft>0?'at the surface: 33,000 a day, about 490K monthly listeners':'about 490K monthly listeners'}</div></div>
+ ${tk?`<div class="ticker"><span class="track">${tk} &nbsp;·&nbsp; ${tk} &nbsp;·&nbsp;</span></div>`:''}</div>`;
+ if(!member)h+=`<div class="lock"><div><div class="hook" style="font-size:32px">still under the water.</div><p>the ascent is live for the 228 wave.</p><a class="btn" href="/wave/">join the 228 wave ≈</a></div></div>`;
  m.innerHTML=h;
- m.style.setProperty('--wbg',`radial-gradient(120% 90% at 50% 15%,${water(Math.max(0,ft-1500))} 0%,${water(ft)} 55%,#020509 100%)`);
+ m.style.setProperty('--wbg',`radial-gradient(120% 90% at 50% 15%,${water(MAX-4)} 0%,${water(MAX)} 55%,#020509 100%)`);
  m.style.setProperty('--ray',(0.03+0.12*(1-ft/MAX)).toFixed(3));
  if(crossed&&member){const hr=document.getElementById('hero');hr&&hr.classList.add('flash')}
- document.getElementById('stops').innerHTML=stops().slice(1).map(s=>{const got=L>=s.at;const rw=member&&got&&s.reward?(s.link&&/^https:\/\//.test(s.link)?`<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.reward)}</a>`:esc(s.reward)):(s.reward?(got?'members only':'unlocks at this stop'):'reward coming');return `<li><b>${k(s.at)}</b><span class="${got?'':'no'}">${fmt(s.ft)} ft · ${got?'cleared':'not yet'}${s.reward||got?' · '+rw:''}</span></li>`}).join('');
- if(mod)document.getElementById('upd').textContent='numbers updated '+mod+(D.sample?'. sample numbers for now.':'.');
 }
-const sh=document.getElementById('share');
-try{const c=localStorage.getItem('wave_code');if(member&&c){sh.hidden=false;document.getElementById('mylink').textContent='https://burrrge.com/wave/?r='+c}}catch(e){}
-document.getElementById('cp').addEventListener('click',()=>{navigator.clipboard?.writeText(document.getElementById('mylink').textContent).then(()=>document.getElementById('cpd').textContent='copied',()=>document.getElementById('cpd').textContent='copy it from above')});
+let code=null;try{code=localStorage.getItem('wave_code')}catch(e){}
+const cp=document.getElementById('cp');
+if(member&&code&&VIEW!=='obs'&&VIEW!=='card'){cp.hidden=false;cp.onclick=()=>navigator.clipboard?.writeText('https://burrrge.com/wave/?r='+code).then(()=>document.getElementById('cpd').textContent='copied',()=>document.getElementById('cpd').textContent='burrrge.com/wave/?r='+code)}
 async function load(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const lm=r.headers.get('last-modified');if(lm)mod=new Date(lm).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});D=await r.json();render()}catch(e){}}
 load();setInterval(load,60000);
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
 }
 </script>
 </body>
